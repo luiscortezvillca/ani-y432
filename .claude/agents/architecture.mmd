@@ -1,0 +1,188 @@
+---
+title: faztdeploy — Multi-Agent Orchestration System
+---
+flowchart TB
+    %% ============================================
+    %% USER & ORCHESTRATOR
+    %% ============================================
+    User([👤 User Request])
+    User --> Orchestrator
+
+    subgraph ORCH["🎯 Orchestrator (Opus)"]
+        direction TB
+        Orchestrator{{"Orchestrator\n─────────\nRouting · Delegation\nChain Detection\nError Handling\nEscalation Rules"}}
+    end
+
+    %% ============================================
+    %% DEVELOPMENT DEPARTMENT
+    %% ============================================
+    subgraph DEV["🟢 Development"]
+        direction TB
+
+        subgraph DB_AGENT["Database Agent (Sonnet)"]
+            Database["🗄️ Database\n─────────\nPrisma Schema\nMigrations\nSeed Data\nQuery Optimization"]
+            DB_MCP["MCP: Prisma · PostgreSQL"]
+        end
+
+        subgraph BE_AGENT["Backend Agent (Sonnet)"]
+            Backend["⚙️ Backend\n─────────\nNestJS Modules\nControllers · Services\nGraphQL Resolvers\nREST Endpoints\nAuth · JWT · OTP"]
+            BE_MCP["MCP: Context7 · Resend · Groq"]
+        end
+
+        subgraph FE_AGENT["Frontend Agent (Sonnet)"]
+            Frontend["🖥️ Frontend\n─────────\nNext.js Pages\nReact Components\nshadcn/ui\ni18n (next-intl)\nDashboard · Landing"]
+            FE_MCP["MCP: shadcn · Context7 · DeepL"]
+        end
+
+        subgraph QA_AGENT["QA Agent (Haiku)"]
+            QA["✅ QA\n─────────\nLint · Format\nType Check\nCode Review\nSecurity Audit\nCI Failures"]
+        end
+
+        %% Pairs within Development
+        Database <-. "SendMessage\n(Lead → Dependent)\nSchema info, types,\nmigration status" .-> Backend
+        Backend <-. "SendMessage\n(Lead → Dependent)\nEndpoint URLs, DTOs,\nresponse shapes, auth" .-> Frontend
+    end
+
+    %% ============================================
+    %% DEVOPS DEPARTMENT
+    %% ============================================
+    subgraph OPS["🟠 DevOps"]
+        direction TB
+
+        subgraph INFRA_AGENT["Infra Agent (Sonnet)"]
+            Infra["☁️ Infra\n─────────\nDigitalOcean Droplets\nCloudflare DNS\nSSL Certificates\nGitHub Setup\nIgnition Steps 0-4"]
+            INFRA_MCP["MCP: DigitalOcean · Cloudflare · GitHub"]
+        end
+
+        subgraph DEPLOY_AGENT["Deploy Agent (Sonnet)"]
+            Deploy["🚀 Deploy\n─────────\nDocker Builds\nGitHub Actions\nGHCR Registry\nProduction Deploy\nRollbacks\nIgnition Step 5"]
+            DEPLOY_MCP["MCP: Docker · GitHub"]
+        end
+
+        subgraph MON_AGENT["Monitoring Agent (Sonnet)"]
+            Monitoring["🛡️ Monitoring\n─────────\nSentry Errors\nBetterStack Uptime\nLog Aggregation\nAlerting\nIncident Response"]
+            MON_MCP["MCP: Sentry (disabled) · BetterStack"]
+        end
+
+        %% Pairs within DevOps
+        Infra <-. "SendMessage\n(Lead → Dependent)\nDroplet IP, domain,\nSSH access, steps done" .-> Deploy
+    end
+
+    %% ============================================
+    %% MARKETING DEPARTMENT
+    %% ============================================
+    subgraph MKT["🟣 Marketing"]
+        direction TB
+
+        subgraph COPY_AGENT["Copywriter Agent (Sonnet)"]
+            Copywriter["✍️ Copywriter\n─────────\nLanding Page Copy\nEmail Campaigns\nBlog Posts · Ads\nCTAs · Descriptions\nPAS · AIDA · StoryBrand"]
+            COPY_MCP["MCP: ClawFu · Groq"]
+        end
+
+        subgraph SEO_AGENT["SEO Agent (Haiku)"]
+            SEO["🔍 SEO\n─────────\nMeta Tags\nOpen Graph\nJSON-LD Schema\nSitemap · Robots\nKeywords\nCore Web Vitals"]
+            SEO_MCP["MCP: Context7 · Groq"]
+        end
+
+        subgraph TRANS_AGENT["Translator Agent (Sonnet)"]
+            Translator["🌐 Translator\n─────────\nES ↔ EN Translation\nDeepL (long texts)\nNative (short texts)\ni18n JSON Files\nTerminology Consistency"]
+            TRANS_MCP["MCP: DeepL"]
+        end
+
+        %% Pairs within Marketing
+        Copywriter <-. "SendMessage\n(Lead → Dependent)\nFull copy, target lang,\nno-translate terms" .-> Translator
+        Copywriter <-. "SendMessage\n(Lead → Dependent)\nPage title, headlines,\nbody, keywords" .-> SEO
+    end
+
+    %% ============================================
+    %% ORCHESTRATOR CONNECTIONS
+    %% ============================================
+    Orchestrator -->|"delegate"| Database
+    Orchestrator -->|"delegate"| Backend
+    Orchestrator -->|"delegate"| Frontend
+    Orchestrator -->|"delegate"| QA
+    Orchestrator -->|"delegate"| Infra
+    Orchestrator -->|"delegate"| Deploy
+    Orchestrator -->|"delegate"| Monitoring
+    Orchestrator -->|"delegate"| Copywriter
+    Orchestrator -->|"delegate"| SEO
+    Orchestrator -->|"delegate"| Translator
+
+    %% ============================================
+    %% QA GATE FEEDBACK LOOP
+    %% ============================================
+    Database & Backend & Frontend & Infra & Deploy & Copywriter & SEO -->|"code changes"| QA_GATE
+    subgraph QA_GATE["🔄 Post-Task QA Gate"]
+        direction LR
+        Check["pnpm check-types\npnpm lint\ngit diff review"]
+        Pass["✅ PASS"]
+        Fail["❌ FAIL"]
+        Check --> Pass
+        Check --> Fail
+        Fail -->|"auto-fixable\n(max 2 retries)"| Check
+    end
+    QA_GATE -->|"PASS or FIXED"| Report
+    QA_GATE -->|"FAIL (logic/design)\nafter 2 retries"| Escalate
+
+    %% ============================================
+    %% OUTPUT
+    %% ============================================
+    Report["📋 Report to User\n─────────\n✅ Done: description\nChanges: file list\nQA: PASS / FIXED"]
+    Escalate["⚠️ Escalate to User\n─────────\nIssue: what failed\nAttempted: what was tried\nOptions: A or B"]
+
+    Report --> User
+    Escalate --> User
+
+    %% ============================================
+    %% CHAIN TASKS (3+ agents)
+    %% ============================================
+    subgraph CHAINS["⛓️ Recognized Chains"]
+        direction LR
+        C1["Database → Backend → Frontend\n(Full CRUD end-to-end)"]
+        C2["Copywriter → Translator → SEO\n(Landing page full pipeline)"]
+        C3["Database → Backend → QA\n(New table with tests)"]
+        C4["Infra → Deploy\n(Full Ignition pipeline)"]
+    end
+
+    Orchestrator -.->|"detects chain\npattern"| CHAINS
+
+    %% ============================================
+    %% DEADLOCK PROTECTION
+    %% ============================================
+    subgraph DEADLOCK["🛑 Deadlock Protection (all pairs)"]
+        direction LR
+        R1["Max 3 messages sent"]
+        R2["No response after 2 tool calls → continue alone"]
+        R3["Never wait idle — always prep work"]
+        R4["Cycle detected → STOP, finish independently"]
+        R5["Leave TODO comments for missing info"]
+    end
+
+    %% ============================================
+    %% STYLES
+    %% ============================================
+    classDef orchStyle fill:#3b82f6,stroke:#1e40af,color:#fff,stroke-width:2px
+    classDef devStyle fill:#22c55e,stroke:#15803d,color:#fff,stroke-width:1px
+    classDef opsStyle fill:#f97316,stroke:#c2410c,color:#fff,stroke-width:1px
+    classDef mktStyle fill:#a855f7,stroke:#7e22ce,color:#fff,stroke-width:1px
+    classDef qaStyle fill:#6b7280,stroke:#374151,color:#fff,stroke-width:1px
+    classDef gateStyle fill:#fbbf24,stroke:#b45309,color:#000,stroke-width:2px
+    classDef reportStyle fill:#10b981,stroke:#047857,color:#fff,stroke-width:1px
+    classDef escalateStyle fill:#ef4444,stroke:#b91c1c,color:#fff,stroke-width:1px
+    classDef chainStyle fill:#e0e7ff,stroke:#6366f1,color:#312e81,stroke-width:1px
+    classDef deadlockStyle fill:#fee2e2,stroke:#ef4444,color:#991b1b,stroke-width:1px
+    classDef userStyle fill:#1e293b,stroke:#0f172a,color:#fff,stroke-width:2px
+    classDef mcpStyle fill:#f1f5f9,stroke:#94a3b8,color:#475569,stroke-width:1px,font-size:10px
+
+    class Orchestrator orchStyle
+    class Database,Backend,Frontend devStyle
+    class QA qaStyle
+    class Infra,Deploy,Monitoring opsStyle
+    class Copywriter,SEO,Translator mktStyle
+    class Check,Pass,Fail gateStyle
+    class Report reportStyle
+    class Escalate escalateStyle
+    class C1,C2,C3,C4 chainStyle
+    class R1,R2,R3,R4,R5 deadlockStyle
+    class User userStyle
+    class DB_MCP,BE_MCP,FE_MCP,INFRA_MCP,DEPLOY_MCP,MON_MCP,COPY_MCP,SEO_MCP,TRANS_MCP mcpStyle

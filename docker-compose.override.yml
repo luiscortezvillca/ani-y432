@@ -1,0 +1,30 @@
+# Local development overrides — applied automatically by Docker Compose.
+# DO NOT commit secrets. This file is gitignored.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    environment:
+      PORT: "4010"
+    ports:
+      - "4010:4010"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4010
+    environment:
+      PORT: "3010"
+      NEXT_PUBLIC_API_URL: http://localhost:4010
+    ports:
+      - "3010:3010"
+
+  # Disable nginx/certbot locally (no SSL certs available)
+  nginx:
+    profiles: [production]
+
+  certbot:
+    profiles: [production]

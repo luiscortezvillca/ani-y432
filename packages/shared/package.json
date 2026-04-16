@@ -1,0 +1,23 @@
+{
+  "name": "@gitconnections/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@gitconnections/eslint-config": "workspace:*",
+    "@gitconnections/tsconfig": "workspace:*",
+    "typescript": "^5.7.2"
+  }
+}

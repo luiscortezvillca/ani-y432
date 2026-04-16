@@ -1,0 +1,15 @@
+# Temporary config for first-time SSL certificate generation.
+# DOMAIN is replaced with the primary domain. WEB_DOMAINS / API_DOMAINS are
+# replaced with the full list of server names (space-separated) per role.
+server {
+    listen 80;
+    server_name WEB_DOMAINS API_DOMAINS;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 200 'ok';
+    }
+}

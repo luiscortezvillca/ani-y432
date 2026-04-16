@@ -1,0 +1,112 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"],
+      "disabled": false
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "disabled": false
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "disabled": false
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://USER:PASSWORD@localhost:5432/faztdeploy_db"
+      ],
+      "disabled": false
+    },
+    "sentry": {
+      "command": "npx",
+      "args": ["-y", "@sentry/mcp-server"],
+      "disabled": true
+    },
+    "digitalocean": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@digitalocean/mcp",
+        "--services",
+        "apps,databases",
+        "--digitalocean-api-token",
+        "YOUR_DIGITALOCEAN_API_TOKEN"
+      ],
+      "disabled": false
+    },
+    "docker": {
+      "command": "npx",
+      "args": ["-y", "mcp-docker-server"],
+      "disabled": false
+    },
+    "resend": {
+      "command": "npx",
+      "args": ["-y", "resend-mcp"],
+      "env": {
+        "RESEND_API_KEY": "YOUR_RESEND_API_KEY"
+      },
+      "disabled": false
+    },
+    "cloudflare": {
+      "command": "npx",
+      "args": ["-y", "@cloudflare/mcp-server-cloudflare", "run", "YOUR_CLOUDFLARE_ACCOUNT_ID"],
+      "env": {
+        "CLOUDFLARE_API_TOKEN": "YOUR_CLOUDFLARE_API_TOKEN"
+      },
+      "disabled": false
+    },
+    "prisma": {
+      "command": "npx",
+      "args": ["-y", "prisma", "mcp"],
+      "disabled": false
+    },
+    "deepl": {
+      "command": "npx",
+      "args": ["-y", "deepl-mcp-server"],
+      "disabled": false
+    },
+    "groq": {
+      "command": "npx",
+      "args": ["-y", "groq-compound-mcp-server"],
+      "disabled": false
+    },
+    "betterstack": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.betterstack.com/sse"],
+      "env": {
+        "BETTERSTACK_API_TOKEN": "YOUR_BETTERSTACK_API_TOKEN"
+      },
+      "disabled": false
+    },
+    "reactbits": {
+      "command": "npx",
+      "args": ["-y", "reactbits-dev-mcp-server"],
+      "disabled": true
+    },
+    "clawfu": {
+      "command": "npx",
+      "args": ["-y", "@clawfu/mcp-skills"],
+      "disabled": false
+    },
+    "redis": {
+      "command": "npx",
+      "args": ["-y", "@redis/mcp-redis"],
+      "env": {
+        "REDIS_URL": "redis://localhost:6379"
+      },
+      "disabled": true
+    },
+    "frontend-review": {
+      "command": "npx",
+      "args": ["-y", "frontend-review-mcp"],
+      "disabled": true
+    }
+  }
+}
